@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: portfolio-risk-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DEFAULT_BENCHMARK
+        value: ^NSEI
+      - key: CORS_ORIGINS
+        value: "*"
+
+  - type: web
+    name: portfolio-risk-ui
+    runtime: python
+    rootDir: frontend
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: API_BASE_URL
+        sync: false
